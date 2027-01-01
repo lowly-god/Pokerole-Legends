@@ -214,11 +214,6 @@ div.sheet-social.sheet-cute {
 /* BonusD6 roll template – matches Luck styling exactly               */
 /* ------------------------------------------------------------------ */
 
-.sheet-rolltemplate-BonusD6,
-div.sheet-rolltemplate-BonusD6 {
-    /* Safety wrapper styles if needed */
-}
-
 .sheet-rolltemplate-BonusD6 .sheet-roll-container {
     width: 233px;
     color: black;
@@ -601,34 +596,6 @@ div.sheet-rolltemplate-BonusD6 > .sheet-roll-container > .sheet-roll-row:nth-chi
     padding: 2px 15px;
     border: 1px solid black;
     border-radius: 10px;
-    background: var(--foreground);      /* unselected */
-    color: whitesmoke;                             /* light text on dark bg */
-    font-weight: bold;
-    transition: background-color 0.2s ease, color 0.2s ease;
-    user-select: none;
-}
-
-.sheet-toggle {
-    display: inline-block;
-    position: relative;
-}
-
-.sheet-toggle input {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-    z-index: 1;
-}
-
-.sheet-toggle span {
-    display: block;
-    padding: 2px 15px;
-    border: 1px solid black;
-    border-radius: 10px;
     background: var(--background);      /* unselected = light #cccccc */
     color: black;
     font-weight: bold;
@@ -748,25 +715,67 @@ input, select, textarea{
     position: absolute;
     right: -50px;
 }
-.sheet-creature-toggle-wrapper input[type="checkbox"]{
-    position:relative;
-    display:inline-block;
-    width:50px;
-    height:50px;
-    opacity:0;
-    z-index:1;
-} /*image*/
+.sheet-creature-toggle-wrapper button[type="action"]{
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    opacity: 0;
+    z-index: 1;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    vertical-align: top;
+    font-size: 0;
+    line-height: 0;
+}
+.sheet-creature-toggle-wrapper button[type="action"]::before{
+    content: "";
+    display: none;
+}
 .sheet-creature-toggle-wrapper img {
     position: relative;
     left: -50px;
     width: 50px;
     height: 50px;
-    top: -5px;          
+    top: -5px;
+    vertical-align: top;
+    pointer-events: none;
 }
 
 .sheet-creature-toggle[value="1"] ~ .sheet-pokemon-only,
 .sheet-creature-toggle[value="0"] ~ .sheet-trainer-only{
     display:none !important;
+}
+
+/* THREE-WAY SHEET MODE: preserves legacy 0=Pokémon and 1=Trainer. */
+.sheet-creature-toggle[value="2"] ~ .sheet-pokemon-only,
+.sheet-creature-toggle[value="2"] ~ .sheet-trainer-only,
+.sheet-creature-toggle[value="2"] ~ .sheet-mode-rank-only,
+.sheet-creature-toggle[value="0"] ~ .sheet-vehicle-only,
+.sheet-creature-toggle[value="1"] ~ .sheet-vehicle-only {
+    display:none !important;
+}
+
+/* Match the original top-right 50px icon footprint, without an external asset. */
+
+/* Entire normal sheet stays intact. Only the vehicle mode hides its top-level content.
+   The character header and its cycle button always remain available. */
+.sheet-vehicle-panel { display:none; }
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section:not(.sheet-character-header):not(.sheet-vehicle-panel) {
+    display:none !important;
+}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-vehicle-panel {
+    display:block;
+}
+.sheet-vehicle-intro {
+    color:#1f1f1f;
+    padding:10px;
+    margin:0;
 }
 
 .sheet-PMD-toggle[value="1"] ~ .sheet-Core-only,
@@ -1527,3 +1536,221 @@ div.sheet-character-header strong{
 
 
 
+
+/* ============================================================
+   Vehicle-mode PROTOTYPE overrides, appended below existing CSS
+   Keeps the working fixed top-right mode button completely intact.
+   ============================================================ */
+.sheet-vehicle-only {display:none !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-vehicle-only {display:block !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-vehicle-hide {display:none !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-attributes,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-skills,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-inventory,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-moves {display:block !important;}
+/* In Vehicle mode, the Trainer-only Special-attribute row is required. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-battle.sheet-trainer-only {display:inline-block !important;}
+/* Preserve Battle Rank in Vehicle, despite scaffold's initial hiding. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-character-header .sheet-mode-rank-only {display:inline-block !important;}
+/* Hide ordinary character identity, standard Pokemon resistance panel, attitude and moves. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-character-info,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-resistance,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-attitudes,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-vehicle-original-moves {display:none !important;}
+/* Other modes must never show Vehicle panel/card sections. */
+.sheet-wrapper > .sheet-creature-toggle:not([value="2"]) ~ .sheet-tab-core > .sheet-vehicle-traits-section,
+.sheet-wrapper > .sheet-creature-toggle:not([value="2"]) ~ .sheet-tab-core > .sheet-vehicle-modules-section,
+.sheet-wrapper > .sheet-creature-toggle:not([value="2"]) ~ .sheet-tab-core > .sheet-vehicle-standalone-commands {display:none !important;}
+/* Vehicle header uses existing grid + labeled input language. */
+.sheet-vehicle-panel {display:none;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-vehicle-panel {display:block !important;}
+.sheet-vehicle-identity-grid {display:grid;grid-template-columns:2fr 1fr;gap:18px;}
+.sheet-vehicle-fields-two{display:flex;gap:8px;margin-bottom:9px;}
+.sheet-vehicle-fields-two > .sheet-field-labeled{flex:1;min-width:0;}
+.sheet-vehicle-fields-two input,.sheet-vehicle-fields-two select {width:100%;}
+.sheet-vehicle-panel .sheet-field-labeled{max-width:100%;}
+.sheet-vehicle-identity-aside p{font-size:11px;line-height:1.4;}
+.sheet-vehicle-hybrid-label{display:block;font-weight:bold;margin:8px 0;color:#eee;}
+.sheet-vehicle-hybrid-fields{display:none;}
+.sheet-vehicle-hybrid-toggle[value="1"] ~ .sheet-vehicle-hybrid-fields{display:block;}
+.sheet-vehicle-resource-pairs .sheet-hp-will > strong:first-child{display:inline-block;width:120px;text-align:left;}
+.sheet-vehicle-conditions .sheet-conditions-row > strong{width:116px;}
+.sheet-vehicle-conditions > .sheet-header{color:#eee;}
+.sheet-vehicle-status-extra .sheet-field-labeled{width:90px;margin-left:6px;}
+.sheet-vehicle-status-extra input{width:100%;}
+.sheet-vehicle-inventory-quick .sheet-quick-item input{width:95%;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-inventory-notes{width:100%;}
+.sheet-vehicle-feature-card .sheet-vehicle-card-fields{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0;}
+.sheet-vehicle-card-fields > .sheet-field-labeled{flex:1;min-width:100px;}
+.sheet-vehicle-card-fields input[type="text"],.sheet-vehicle-card-fields input[type="number"],.sheet-vehicle-card-fields select{width:100%;}
+.sheet-vehicle-feature-card .sheet-move-body p{color:var(--background);font-size:12px;}
+.sheet-vehicle-feature-roll{padding:8px 0;color:#eee;display:flex;align-items:center;gap:10px;}
+.sheet-vehicle-feature-roll button,.sheet-vehicle-add-command button{width:auto;padding:5px 10px;cursor:pointer;}
+.sheet-vehicle-add-command{text-align:right;margin:7px 0 2px;}
+.sheet-vehicle-row-kind[value="command"] ~ .sheet-vehicle-module-main{display:none;}
+.sheet-vehicle-command-crew-field{margin:9px 0;}
+.sheet-vehicle-command-crew-field input{width:100%;}
+.sheet-vehicle-command-crew-display{border-top:1px solid #444;margin-top:6px;padding:5px;color:#eee;}
+/* Full Trainer Skills, including Knowledge column and Trainer-specific rows. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-skills .sheet-trainer-only { display:block !important; }
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-skills .sheet-skills-col.sheet-trainer-only { display:inline-block !important; }
+/* The original mode-2 hide selector has two :not() clauses: match its specificity. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-attributes.sheet-attributes,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-skills.sheet-skills,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-inventory.sheet-inventory,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-moves.sheet-moves,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-vehicle-traits-section.sheet-vehicle-traits-section,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-vehicle-modules-section.sheet-vehicle-modules-section,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-vehicle-standalone-commands.sheet-vehicle-standalone-commands {
+    display:block !important;
+}
+/* Local visual checks: keep the old Moves section hidden and prevent wrapping. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core > .sheet-section.sheet-vehicle-original-moves.sheet-vehicle-original-moves {display:none !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-vehicle-resource-pairs .sheet-hp-will{display:flex;align-items:center;gap:4px;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-vehicle-resource-pairs .sheet-hp-will > strong:first-child{font-size:13px;width:118px;flex:none;white-space:nowrap;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-vehicle-resource-pairs .sheet-hp-will .sheet-field-labeled{width:70px;flex:none;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-achievements-divide{grid-template-columns:1fr;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-inventory-notes textarea{width:100%;height:150px;box-sizing:border-box;}
+/* Ensure all Vehicle-only sections match the main section's width. */
+.sheet-vehicle-traits-section,.sheet-vehicle-modules-section,.sheet-vehicle-standalone-commands{width:100%;}
+
+/* Keep header items inline in Vehicle mode so the mode button does not move. */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-character-header .sheet-vehicle-only {display:inline-block !important;}
+
+/* ---------- Vehicle panel layout ---------- */
+.sheet-vehicle-panel .sheet-vehicle-identity-grid {grid-template-columns:minmax(0,1fr) 250px; column-gap:8px;}
+.sheet-vehicle-panel .sheet-vehicle-identity-grid > div {min-width:0;}
+.sheet-vehicle-panel .sheet-header {display:block; height:20px; line-height:20px; margin:0 0 4px;}
+.sheet-vehicle-panel .sheet-field-labeled {display:block; width:100%; height:34px; margin:0;}
+.sheet-vehicle-panel .sheet-field-labeled > input,
+.sheet-vehicle-panel .sheet-field-labeled > select {display:block; box-sizing:border-box; width:100% !important; height:34px !important; margin:0;}
+.sheet-vehicle-panel .sheet-vehicle-fields-two {gap:8px; margin:0;}
+.sheet-vehicle-panel .sheet-vehicle-hybrid-label {height:20px; line-height:20px; margin:8px 0;}
+.sheet-vehicle-panel .sheet-vehicle-hybrid-label input {margin:0 4px 0 0; vertical-align:middle;}
+.sheet-vehicle-hybrid-toggle[value="1"] ~ .sheet-vehicle-hybrid-fields {display:flex; flex-direction:column; gap:8px;}
+.sheet-vehicle-hybrid-fields textarea {display:block; box-sizing:border-box; margin:0;}
+.sheet-vehicle-crew-list {display:none; flex-direction:column; gap:8px; margin-top:36px;}
+.sheet-vehicle-hybrid-toggle[value="1"] ~ .sheet-vehicle-crew-list {display:flex;}
+
+/* ---------- Vehicle HP / Will / Crew rows: one field size ---------- */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right .sheet-hp-will {display:flex; align-items:center; gap:4px; margin:0 0 4px;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right .sheet-hp-will > strong:first-child {flex:none; width:118px !important; font-size:13px; white-space:nowrap;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right > .sheet-hp-will:first-child > strong:first-child {width:48px !important; font-size:15pt;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right .sheet-hp-will .sheet-field-labeled {flex:none; width:70px; height:30px; margin:0;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right .sheet-hp-will .sheet-field-labeled > input {display:block; box-sizing:border-box; width:70px !important; height:30px !important; margin:0;}
+
+/* ---------- Vehicle Notoriety swap button ---------- */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-section.sheet-skills {margin-top:20px;}
+.sheet-vehicle-notoriety-swap input[type="checkbox"] {cursor:pointer;}
+.sheet-vehicle-notoriety-toggle[value="0"] ~ .sheet-vehicle-notoriety-on,
+.sheet-vehicle-notoriety-toggle[value="1"] ~ .sheet-vehicle-notoriety-off {display:none !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-skills .sheet-contest-mode.sheet-trainer-only {display:none !important;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-skills .sheet-vehicle-notoriety-toggle[value="1"] ~ .sheet-contest-mode.sheet-trainer-only {display:block !important;}
+
+/* ---------- Installed Modules matches Cargo ---------- */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-vehicle-installed,
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-vehicle-cargo {height:100%; box-sizing:border-box; margin:0;}
+
+/* ---------- Vehicle Notes centred ---------- */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-inventory-notes {box-sizing:border-box; width:100%; margin:0; padding:5px;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-inventory-notes textarea {display:block; margin:0;}
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-inventory .sheet-inventory-notes .sheet-header {text-align:center; width:100%;}
+
+
+/* ---------- Vehicle ability chance roll ---------- */
+.sheet-vehicle-chance-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:8px;}
+.sheet-vehicle-panel .sheet-vehicle-chance-wrap > .sheet-field-labeled{flex:1;min-width:0;}
+.sheet-vehicle-chance-wrap > button[type="roll"]{flex:none;margin:0;}
+/* ---------- Vehicle status fields: dark surround when expanded ---------- */
+.sheet-vehicle-conditions .sheet-vehicle-status-extra{background-color:var(--border);border-radius:10px;padding:4px 8px 4px 2px;margin-left:8px;vertical-align:middle;}
+/* ---------- Perk header: die beside name, Lock placed as on Equipment Modules ---------- */
+.sheet-moves .sheet-perk-fields{display:inline-flex;align-items:center;gap:4px;width:369px;vertical-align:middle;}
+.sheet-moves .sheet-perk-fields-locked{width:386px;}
+.sheet-perk-fields > .sheet-perk-name-field{flex:1;min-width:0;}
+.sheet-perk-fields > .sheet-perk-die-field{flex:none;width:85px;}
+.sheet-perk-fields > button[type="roll"]{flex:none;margin:0;}
+/* ---------- Vehicle Traits: Trait Name only for Custom / Other ---------- */
+.sheet-trait-custom-toggle ~ .sheet-trait-custom-only{display:none;}
+.sheet-trait-custom-toggle[value="Custom / Other"] ~ .sheet-trait-custom-only{display:inline-block;}
+.sheet-trait-custom-toggle[value="Custom / Other"] ~ .sheet-trait-preset-only{display:none;}
+/* Keep the bullet line breaks in the locked view */
+.sheet-vehicle-traits-section .sheet-move-display span.sheet-move-descr,
+.sheet-vehicle-modules-section .sheet-vehicle-descr-wrap span.sheet-move-descr{white-space:pre-line;}
+/* Keep padded inputs inside their fields so they do not overlap neighbours */
+.sheet-vehicle-status-extra .sheet-field-labeled > input,
+.sheet-perk-fields > .sheet-field-labeled > input,
+.sheet-moves .sheet-field-labeled.sheet-trait-custom-only > input,
+.sheet-vehicle-card-fields > .sheet-field-labeled > input{box-sizing:border-box;}
+.sheet-moves .sheet-perk-fields > .sheet-field-labeled{height:36px;}
+.sheet-moves .sheet-perk-fields > .sheet-field-labeled > input,
+.sheet-moves .sheet-perk-fields > .sheet-field-labeled > span:first-child{height:36px !important;box-sizing:border-box;}
+
+/* ---------- Vehicle Trait + Equipment Module rows (matches Perks) ---------- */
+.sheet-vehicle-top-row{display:flex;align-items:center;gap:5px;width:100%;color:var(--background);}
+.sheet-vehicle-trait-row{display:flex;align-items:center;gap:5px;width:100%;margin:5px 0;}
+.sheet-moves .sheet-vehicle-top-row .sheet-field-labeled,
+.sheet-moves .sheet-vehicle-trait-row .sheet-field-labeled{height:36px;margin:0;min-width:0;}
+.sheet-moves .sheet-vehicle-top-row .sheet-field-labeled > input,
+.sheet-moves .sheet-vehicle-top-row .sheet-field-labeled > select,
+.sheet-moves .sheet-vehicle-top-row .sheet-field-labeled > span:first-child,
+.sheet-moves .sheet-vehicle-trait-row .sheet-field-labeled > input,
+.sheet-moves .sheet-vehicle-trait-row .sheet-field-labeled > select,
+.sheet-moves .sheet-vehicle-trait-row .sheet-field-labeled > span:first-child{box-sizing:border-box;width:100% !important;height:36px !important;margin:0;overflow:hidden;white-space:nowrap;}
+.sheet-moves .sheet-vehicle-top-row .sheet-field-labeled > input,
+.sheet-moves .sheet-vehicle-trait-row .sheet-field-labeled > input{padding-left:6px;padding-right:6px;}
+.sheet-vehicle-top-row > .sheet-vehicle-f{flex:1 1 0;}
+.sheet-vehicle-top-row > .sheet-vehicle-name{flex:1.5 1 0;}
+.sheet-vehicle-top-row > .sheet-vehicle-slots{flex:0 0 46px;}
+.sheet-vehicle-top-row > .sheet-vehicle-preset{flex:0 0 140px;}
+.sheet-vehicle-btn,.sheet-vehicle-lock{flex:none;white-space:nowrap;}
+.sheet-vehicle-btn button[type="roll"]{width:auto;height:30px;margin:0;padding:2px 7px;font-size:11px;white-space:nowrap;}
+.sheet-vehicle-trait-row > .sheet-vehicle-f,
+.sheet-vehicle-trait-row > .sheet-vehicle-modtrait{flex:1 1 0;min-width:0;}
+.sheet-vehicle-modtrait{display:flex;align-items:center;gap:3px;}
+.sheet-vehicle-modtrait > .sheet-field-labeled{flex:1 1 0;}
+.sheet-vehicle-charge{flex:none;color:var(--background);font-weight:bold;white-space:nowrap;}
+.sheet-moves .sheet-vehicle-charge input{width:22px;height:28px;margin:0 1px;padding:0;text-align:center;box-sizing:border-box;}
+
+/* Main text boxes: same size as Perks */
+textarea.sheet-vehicle-main-text{display:block;width:100%;height:65px;margin:4px 0;}
+.sheet-vehicle-descr-wrap{padding:5px;}
+.sheet-vehicle-roll-note{color:var(--background);font-size:11px;text-align:center;}
+.sheet-vehicle-card-fields > .sheet-field-labeled.sheet-vehicle-die{flex:0 0 75px;min-width:0;}
+
+/* Module trait: show only the parts that apply to the chosen option */
+.sheet-vehicle-modtrait-toggle ~ .sheet-modtrait-custom,
+.sheet-vehicle-modtrait-toggle ~ .sheet-modtrait-custom-shown,
+.sheet-vehicle-modtrait-toggle ~ .sheet-modtrait-charge{display:none;}
+.sheet-vehicle-modtrait-toggle[value="Custom / Other"] ~ .sheet-modtrait-custom,
+.sheet-vehicle-modtrait-toggle[value="Custom / Other"] ~ .sheet-modtrait-custom-shown,
+.sheet-vehicle-modtrait-toggle[value=""] ~ .sheet-modtrait-custom-shown,
+.sheet-vehicle-modtrait-toggle[value="Slow Charge"] ~ .sheet-modtrait-charge{display:inline-block;}
+.sheet-vehicle-modtrait-toggle[value="Custom / Other"] ~ .sheet-modtrait-preset,
+.sheet-vehicle-modtrait-toggle[value=""] ~ .sheet-modtrait-preset,
+.sheet-vehicle-modtrait-toggle[value=""] ~ .sheet-modtrait-text{display:none;}
+
+/* Linked Commands: same width as their Module, light grey label */
+.sheet-vehicle-module-linked-label{color:var(--background);font-size:12px;padding:2px 5px 5px;}
+.sheet-vehicle-slot-toggle[value="0"] + .sheet-vehicle-slot-removed + .sheet-vehicle-module-subcommand{display:none;}
+.sheet-vehicle-row-kind[value="command"] ~ .sheet-vehicle-module-subcommands > .sheet-vehicle-slot1{display:block !important;}
+.sheet-vehicle-module-linked-label{display:flex;align-items:center;gap:6px;}
+
+/* ---------- Fuel: same box size as Crew / Slots, accepts any text ---------- */
+.sheet-wrapper > .sheet-creature-toggle[value="2"] ~ .sheet-tab-core .sheet-attributes .sheet-right .sheet-vehicle-fuel .sheet-field-labeled > input{padding-left:3px;padding-right:3px;text-align:center;}
+.sheet-vehicle-trait-row > .sheet-vehicle-modtrait{flex:1.8 1 0;}
+
+/* ---------- Delete Command: red button, only while the Modules list is in Modify ---------- */
+.sheet-vehicle-del-btn{display:none;position:relative;margin-left:auto;width:30px;height:24px;}
+.repcontainer.editmode .sheet-vehicle-del-btn{display:inline-block;}
+.sheet-vehicle-del-btn input[type="checkbox"]{position:absolute;top:0;left:0;width:30px;height:24px;margin:0;opacity:0;z-index:2;cursor:pointer;}
+.sheet-vehicle-del-btn input + span{display:block;box-sizing:border-box;width:30px;height:24px;line-height:22px;text-align:center;color:#ffffff;background-color:#da4f49;background-image:linear-gradient(to bottom,#ee5f5b,#bd362f);border:1px solid #802420;border-radius:4px;}
+.sheet-vehicle-del-btn input + span::before{content:"#";font-family:"Pictos";font-size:14px;}
+.sheet-vehicle-del-btn input:hover + span{background-image:none;background-color:#bd362f;}
+.sheet-vehicle-module-subcommands > .sheet-vehicle-slot-removed[value="1"] + .sheet-vehicle-module-subcommand.sheet-vehicle-module-subcommand.sheet-vehicle-module-subcommand{display:none !important;}
+
+/* Locked view: optional fields stay invisible until something is typed in */
+.sheet-vehicle-hide-empty[value=""] + .sheet-vehicle-descr-wrap,
+.sheet-vehicle-hide-empty[value=""] + .sheet-vehicle-command-crew-display{display:none;}
+
+/* Breathing room between a Linked Command and the next Module */
+.sheet-vehicle-module-subcommand{margin-bottom:18px;}
